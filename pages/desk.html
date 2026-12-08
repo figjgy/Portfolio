@@ -33,8 +33,8 @@ a{color:inherit;text-decoration:none}
 .bar nav a:hover{border-color:var(--crimson)}
 
 /* the desk */
-.desk-wrap{min-height:100vh;display:grid;place-items:center;padding-top:44px}
-.stage{position:relative;width:min(100vw,calc((100vh - 44px)*1.6));aspect-ratio:16/10;container-type:inline-size;perspective:1600px}
+.desk-wrap{overflow-x:clip;min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding-top:44px}
+.stage{position:relative;width:min(100%,1700px);aspect-ratio:16/10;container-type:inline-size;perspective:1600px}
 .layer{position:absolute;inset:0;transform:translate3d(calc(var(--mx,0)*var(--d,0)*1px),calc(var(--my,0)*var(--d,0)*.7px),0);transition:transform .35s ease-out}
 .obj{position:absolute;display:block;left:var(--x);top:var(--y);width:calc(var(--w)*1cqw);transform:rotate(var(--r,0deg));
   filter:drop-shadow(0 1px 1px rgba(21,17,15,.25)) drop-shadow(0 10px 14px rgba(21,17,15,.22));
@@ -93,18 +93,53 @@ a.obj:hover .tip,a.obj:focus-visible .tip{opacity:1}
 
 /* phone */
 .phone{background:#0d0b0a;border-radius:1.6cqw;padding:.7cqw;aspect-ratio:.56;outline:.15cqw solid #38312c;outline-offset:-.15cqw}
-.phone .s{height:100%;border-radius:1.15cqw;background:var(--paper-2);padding:1.4cqw .9cqw;display:flex;flex-direction:column;justify-content:flex-end;gap:.6cqw}
-.phone .s b{font:800 1.7cqw/1 var(--sans);letter-spacing:-.02em}
-.phone .s span{font:500 .95cqw/1.25 var(--sans);color:var(--ink-soft)}
-.phone .s i{display:block;margin-top:.5cqw;background:var(--crimson);color:#fff;font:700 1.05cqw/1 var(--sans);padding:.7cqw .6cqw;border-radius:99px;text-align:center;font-style:normal}
+.phone .s{height:100%;overflow:hidden;border-radius:1.15cqw;background:var(--paper-2);padding:1.2cqw .9cqw;display:flex;flex-direction:column;justify-content:flex-end;gap:.6cqw}
+.phone .s b{font:800 1.6cqw/1 var(--sans);letter-spacing:-.02em}
+.phone .s span{display:none}
+.phone .s i{display:block;margin-top:.4cqw;background:var(--crimson);color:#fff;font:700 1cqw/1 var(--sans);padding:.6cqw .4cqw;border-radius:99px;text-align:center;font-style:normal}
+
+
+.screen{background:#15110F;border-radius:.9cqw;padding:.8cqw .8cqw 0}
+.screen .sc{position:relative;aspect-ratio:1.6;border-radius:.4cqw;overflow:hidden;background:#000}
+.screen .sc img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;opacity:.9}
+.screen .play{position:absolute;left:50%;top:50%;width:3.2cqw;height:3.2cqw;margin:-1.6cqw 0 0 -1.6cqw;border-radius:50%;background:var(--crimson-lift)}
+.screen .play::after{content:"";position:absolute;left:1.25cqw;top:.85cqw;border-left:1.1cqw solid #fff;border-top:.75cqw solid transparent;border-bottom:.75cqw solid transparent}
+.screen .cap{display:block;padding:.7cqw 0 .8cqw;text-align:center;font:700 1.9cqw/1 var(--hand);color:var(--white)}
+.folder{aspect-ratio:1.3;position:relative;padding-top:1.1cqw}
+.folder::before{content:"";position:absolute;left:0;top:0;width:42%;height:1.4cqw;background:#CDB98C;border-radius:.6cqw .6cqw 0 0}
+.folder .fl{background:#D9C79B;height:100%;border-radius:0 .7cqw .7cqw .7cqw;padding:1.3cqw;display:flex;flex-direction:column;justify-content:flex-end;gap:.3cqw}
+.folder b{font:800 1.8cqw/1 var(--sans);letter-spacing:-.02em}
+.folder span{font:500 1.1cqw/1.2 var(--sans);color:#5a4d33}
+
+/* detail panel */
+dialog.panel{width:min(780px,calc(100vw - 32px));max-height:calc(100vh - 32px);padding:0;border:0;border-radius:6px;background:var(--white);color:var(--ink);box-shadow:0 40px 90px rgba(21,17,15,.45);overflow:auto;color-scheme:light}
+dialog.panel::backdrop{background:rgba(21,17,15,.55)}
+dialog.panel[open]{animation:pin .35s cubic-bezier(.2,.9,.3,1)}
+@keyframes pin{from{opacity:0;transform:translateY(14px) rotate(-1deg)}to{opacity:1;transform:none}}
+.panel .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
+.panel .img{background:#cfc8ba;min-height:240px}
+.panel .img img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.panel .img.contain img{object-fit:contain;object-position:center bottom;background:var(--crimson)}
+.panel .tx{padding:28px 28px 26px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel h2{margin:0;font:800 1.7rem/1.05 var(--sans);letter-spacing:-.025em}
+.panel .role{margin:0;font:500 1rem/1.5 var(--sans);color:var(--ink-soft)}
+.panel .res{margin:0;font:700 1.45rem/1.3 var(--hand);color:var(--crimson)}
+.panel ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;max-height:260px;overflow:auto}
+.panel li a{font:500 .98rem/1.4 var(--sans);border-bottom:1.5px solid rgba(139,13,26,.35)}
+.panel li a:hover{border-color:var(--crimson)}
+.panel .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.panel .btn{font:700 .95rem/1 var(--sans);padding:.8rem 1.1rem;border-radius:99px;background:var(--crimson);color:#fff;border:0;cursor:pointer}
+.panel .btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.panel .x{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;border:0;background:var(--ink);color:#fff;font:700 20px/1 var(--sans);cursor:pointer;z-index:2}
+@media (max-width:640px){.panel .in{grid-template-columns:1fr}.panel .img{min-height:0;aspect-ratio:16/10}.panel .tx{padding:22px 18px 22px}}
 
 /* decor */
 .mug{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#2a1410 0 46%,var(--white) 47% 62%,#e9e4d9 63% 100%);filter:drop-shadow(0 12px 14px rgba(21,17,15,.25))}
 .pen{aspect-ratio:9;background:linear-gradient(90deg,var(--crimson) 0 72%,#15110F 72% 94%,#d9d2c3 94%);border-radius:99px}
 
-@media (max-width:860px){
+@media (max-width:900px){
   .desk-wrap{display:block;padding-top:60px}
-  .stage{width:100%;aspect-ratio:auto;container-type:normal;perspective:none;padding:8px 18px 48px;display:grid;grid-template-columns:1fr 1fr;gap:26px 16px;overflow:hidden}
+  .stage{width:100%;aspect-ratio:auto;container-type:normal;perspective:none;padding:8px 18px 48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:26px 16px;overflow:hidden}
   .layer{position:static;transform:none!important;display:contents}
   .obj{position:relative;left:auto;top:auto;width:auto;min-width:0;animation:none!important}
   .title{grid-column:1/-1;padding:8px 0 4px}
@@ -119,10 +154,12 @@ a.obj:hover .tip,a.obj:focus-visible .tip{opacity:1}
   .notebook h2{font-size:1.2rem;margin-bottom:6px}.notebook p{font-size:1.35rem;line-height:28px}
   .note{font-size:1.35rem;padding:10px;aspect-ratio:1.15}
   .bizcard{padding:14px;border-top-width:4px}.bizcard b{font-size:1.1rem}.bizcard span{font-size:.75rem}
-  .phone{border-radius:18px;padding:6px;max-width:150px;justify-self:end;grid-column:2;aspect-ratio:auto;min-height:190px}
-  .phone .s{border-radius:13px;padding:14px 11px}.phone .s b{font-size:1.1rem}.phone .s span{font-size:.72rem}.phone .s i{font-size:.75rem;padding:8px 6px;margin-top:6px}
+  .phone{border-radius:18px;padding:6px;max-width:150px;justify-self:end;aspect-ratio:auto;min-height:190px}
+  .phone .s{border-radius:13px;padding:14px 11px}.phone .s b{font-size:1.1rem}.phone .s i{font-size:.75rem;padding:8px 6px;margin-top:6px}
   .pol .tape{top:-9px;height:16px}
-  .mug,.pen,.decor{display:none}
+  .screen{padding:8px 8px 0;border-radius:10px}.screen .play{width:34px;height:34px;margin:-17px 0 0 -17px}.screen .play::after{left:13px;top:9px;border-left-width:11px;border-top-width:8px;border-bottom-width:8px}.screen .cap{font-size:1.2rem;padding:8px 0 10px}
+  .folder{aspect-ratio:auto;min-height:110px;padding-top:12px}.folder::before{height:14px;border-radius:6px 6px 0 0}.folder .fl{padding:14px;border-radius:0 8px 8px 8px}.folder b{font-size:1.15rem}.folder span{font-size:.78rem}
+  .screen,.folder{grid-column:auto}
 }
 @media (prefers-reduced-motion:reduce){.layer,.obj{transition:none}}
 </style>
@@ -144,30 +181,30 @@ a.obj:hover .tip,a.obj:focus-visible .tip{opacity:1}
   </div>
 
   <div class="layer" data-d="10">
-    <a class="obj pol" style="--x:43%;--y:6%;--w:14.5;--r:-5deg;--i:2" href="work/margegold-jewelry.html">
+    <a class="obj pol" data-k="margegold" style="--x:43%;--y:6%;--w:14.5;--r:-5deg;--i:2" href="work/margegold-jewelry.html">
       <i class="tape"></i><figure><img src="assets/images/mg-croissant-1.jpg" alt="Gold croissant earrings from the Margegold Jewelry listings" loading="eager"><figcaption>Margegold</figcaption></figure><span class="tip">Shopify store and listings</span></a>
 
-    <a class="obj notebook" style="--x:61%;--y:7%;--w:17.5;--r:3deg;--i:3" href="about.html">
+    <a class="obj notebook" data-k="about" style="--x:61%;--y:7%;--w:17.5;--r:3deg;--i:3" href="about.html">
       <h2>About me</h2><p>Manila-based designer. Design plus small automations, so content stays consistent.</p><p class="more">Read more</p><span class="tip">about me</span></a>
 
-    <a class="obj pol me" style="--x:81%;--y:8%;--w:15.5;--r:4deg;--i:1" href="about.html">
+    <a class="obj pol me" data-k="about" style="--x:81%;--y:8%;--w:15.5;--r:4deg;--i:1" href="about.html">
       <i class="tape"></i><figure><img src="assets/images/portrait-cutout.png" alt="Portrait of Jamielyn Ludovice"><figcaption>me, hi</figcaption></figure><span class="tip">who I am</span></a>
   </div>
 
   <div class="layer" data-d="16">
-    <a class="obj laptop" style="--x:35%;--y:38%;--w:29;--r:-1.5deg;--i:4" href="work/email-lifecycle-automations.html" aria-label="Email design and Omnisend flows">
+    <a class="obj laptop" data-k="email" style="--x:35%;--y:38%;--w:29;--r:-1.5deg;--i:4" href="work/email-lifecycle-automations.html" aria-label="Email design and Omnisend flows">
       <div class="scr"><img src="assets/images/email-cover.jpg" alt="Email designs for US research peptide brands"></div><i class="base"></i><span class="tip" style="bottom:-6.4cqw">email flows and SEO</span></a>
 
-    <a class="obj pol" style="--x:63%;--y:50%;--w:15.5;--r:-3deg;--i:5" href="work/philmed-expo-2026.html">
+    <a class="obj pol" data-k="philmed" style="--x:63%;--y:50%;--w:15.5;--r:-3deg;--i:5" href="work/philmed-expo-2026.html">
       <i class="tape"></i><figure><img src="assets/images/philmed-cover.jpg" alt="3D render of the PhilMed Expo 2026 booth"><figcaption>PhilMed Expo</figcaption></figure><span class="tip">3D trade show booth</span></a>
 
-    <a class="obj pol" style="--x:81.5%;--y:42%;--w:15.5;--r:3.5deg;--i:6" href="work/kpick-website.html">
+    <a class="obj pol" data-k="kpick" style="--x:81.5%;--y:42%;--w:15.5;--r:3.5deg;--i:6" href="work/kpick-website.html">
       <i class="tape"></i><figure><img src="assets/images/kpick-web-desk-1.jpg" alt="K-PICK B2B website homepage"><figcaption>K-PICK site</figcaption></figure><span class="tip">B2B website and quote builder</span></a>
 
-    <a class="obj bizcard" style="--x:6%;--y:72%;--w:17;--r:-4deg;--i:7" href="card.html">
+    <a class="obj bizcard" data-k="card" style="--x:6%;--y:72%;--w:17;--r:-4deg;--i:7" href="card.html">
       <b>Jamielyn Ludovice</b><span>Designer &amp; creative specialist<br>Manila, Philippines</span><span class="tip">my digital card</span></a>
 
-    <a class="obj phone" id="contact" style="--x:88%;--y:77%;--w:7.4;--r:-6deg;--i:8" href="mailto:ludovice.jamielyn00@gmail.com" aria-label="Email Jamielyn">
+    <a class="obj phone" id="contact" data-k="contact" style="--x:87.5%;--y:77%;--w:7.4;--r:-6deg;--i:8" href="mailto:ludovice.jamielyn00@gmail.com" aria-label="Email Jamielyn">
       <div class="s"><b>Say hi</b><span>I reply within the day</span><i>Email me</i></div><span class="tip" style="bottom:-3.4cqw">email me</span></a>
   </div>
 
@@ -175,13 +212,49 @@ a.obj:hover .tip,a.obj:focus-visible .tip{opacity:1}
     <div class="obj note" style="--x:5%;--y:50%;--w:9.5;--r:-3deg;--i:9">brand &amp; content design</div>
     <div class="obj note alt" style="--x:14.5%;--y:51%;--w:9.5;--r:2.5deg;--i:10">e-commerce &amp; web</div>
     <div class="obj note dark" style="--x:25.5%;--y:57%;--w:9.5;--r:-1deg;--i:11;z-index:2">email, SEO &amp; 3D</div>
-    <div class="obj mug decor" style="--x:45%;--y:80%;--w:8;--i:12" aria-hidden="true"></div>
-    <div class="obj pen decor" style="--x:27%;--y:90%;--w:15;--r:-12deg;--i:13" aria-hidden="true"></div>
+    <a class="obj pol" data-k="seo" style="--x:34%;--y:77%;--w:10.5;--r:2deg;--i:12" href="work/technical-seo-organic-growth.html"><i class="tape"></i><figure><img src="assets/images/seo-cover.jpg" alt="SE Ranking keyword tracker"><figcaption>SEO audits</figcaption></figure><span class="tip">SEO and search audits</span></a>
+    <a class="obj pol" data-k="automation" style="--x:46%;--y:78%;--w:10.5;--r:-3deg;--i:13" href="work/automation-stack.html"><i class="tape"></i><figure><img src="assets/images/automation-cover.jpg" alt="Automation stack architecture"><figcaption>Automations</figcaption></figure><span class="tip">bots and workflows</span></a>
+    <a class="obj screen" data-k="walkthrough" style="--x:58.5%;--y:80%;--w:11.5;--r:1.5deg;--i:14" href="walkthrough.html"><div class="sc"><img src="assets/images/email-design-llr-1.jpg" alt="Email marketing and CRM walkthrough video"><b class="play" aria-hidden="true"></b></div><span class="cap">CRM walkthrough</span><span class="tip">watch the video</span></a>
+    <a class="obj folder" data-k="all" style="--x:72%;--y:80%;--w:12;--r:-2deg;--i:15" href="work/index.html"><div class="fl"><b>All projects</b><span>17 case studies</span></div><span class="tip">see everything</span></a>
   </div>
 </div>
 </main>
 
+<dialog class="panel" id="panel" aria-labelledby="pt"><button class="x" type="button" id="px" aria-label="Close">&times;</button><div class="in"><div class="img" id="pi"></div><div class="tx"><h2 id="pt"></h2><p class="role" id="pr"></p><p class="res" id="ps"></p><ul id="pl" hidden></ul><div class="acts" id="pa"></div></div></div></dialog>
 <script>
+(function(){
+  var LIVE=true;
+  var D={
+   margegold:{t:"Margegold Jewelry",r:"Shopify storefront design, 8-slide listing layouts and ad creatives.",s:"One 8-slide sequence across four platforms, so a catalog of gold pieces reads as one brand.",i:"assets/images/mg-croissant-1.jpg",h:"work/margegold-jewelry.html"},
+   philmed:{t:"PhilMed Expo 2026",r:"Turnkey 3D booth design in SketchUp, elevation drawings and on-site lead tracking.",s:"Sightlines and curved fascias modeled before fabrication, so two brands share one island.",i:"assets/images/philmed-cover.jpg",h:"work/philmed-expo-2026.html"},
+   kpick:{t:"K-PICK website",r:"Front-end design for a B2B medical supplier, with an interactive device simulator and a quote builder.",s:"A syringe simulator in the Learning Centre cuts repeat spec questions to sales reps.",i:"assets/images/kpick-web-desk-1.jpg",h:"work/kpick-website.html"},
+   email:{t:"Email design and Omnisend flows",r:"Custom HTML emails and five automated flows for two US research peptide stores (brand names under NDA).",s:"50% average open rate and $882.73 in recovered orders in the first week.",i:"assets/images/email-cover.jpg",h:"work/email-lifecycle-automations.html"},
+   seo:{t:"On-page SEO and search audits",r:"Titles, schema, canonicals, sitemap and supporting guides for a US white-label peptide supplier (under NDA).",s:"Audit score 95/100, and 'peptide dropshipping supplier' up 33 positions.",i:"assets/images/seo-cover.jpg",h:"work/technical-seo-organic-growth.html"},
+   automation:{t:"The automation stack",r:"Six services in production: a Telegram report bot, desktop tracker, watchdog, ERP-to-dashboard feed, Notion automations and mail sync.",s:"The daily report writes itself and a watchdog keeps everything running.",i:"assets/images/automation-cover.jpg",h:"work/automation-stack.html"},
+   walkthrough:{t:"CRM and email marketing walkthrough",r:"A video tour of my e-commerce email marketing and CRM work.",s:"",i:"assets/images/email-design-llr-1.jpg",h:"walkthrough.html",hl:"Watch the video"},
+   about:{t:"About me",r:"I'm a Manila-based designer working across brand visuals, e-commerce websites and 3D spaces. I pair design with practical automation so content stays consistent and everyday work gets simpler.",s:"",i:"assets/images/portrait-cutout.png",c:1,h:"about.html",hl:"More about me"},
+   card:{t:"My digital card",r:"The page my NFC card opens: contact links and a Save contact button.",s:"",i:"assets/images/portrait-square.jpg",h:"card.html",hl:"Open the card"},
+   contact:{t:"Say hi",r:"ludovice.jamielyn00@gmail.com  |  +63 939 488 6685  |  Manila, Philippines",s:"I reply within the day.",i:"assets/images/portrait-square.jpg",m:"ludovice.jamielyn00@gmail.com"},
+   all:{t:"All projects",r:"Seventeen case studies across brand, e-commerce, email, SEO, 3D and automation.",s:"",i:"assets/images/mg-croissant-1.jpg",h:"work/index.html",hl:"Open the work page",
+     l:[["marketplace-management","Shopee, Lazada and TikTok Shop"],["margegold-jewelry","Margegold Jewelry"],["kpick-website","K-PICK website"],["ads-creatives","Ad creatives for overseas brands"],["brand-sourcing","Brand sourcing and supplier research"],["content-calendar-system","Three-brand content calendar"],["philmed-expo-2026","PhilMed Expo 2026"],["short-form-scripting","Short-form video scripting"],["banners-tarpaulins","Banners, tarpaulins and print layout"],["social-graphics","Social media graphics and pubmats"],["product-rendering","Product rendering"],["interior-decoration","Interior decoration"],["multimedia-hub","K-PICK Multimedia Hub"],["kibo","Kibo, reporting bot and desktop assistant"],["automation-stack","The automation stack"],["email-lifecycle-automations","Email design and Omnisend flows"],["technical-seo-organic-growth","On-page SEO and search audits"]]}
+  };
+  var dlg=document.getElementById('panel'),$=function(i){return document.getElementById(i)};
+  function show(k){
+    var d=D[k];if(!d||!dlg.showModal)return false;
+    $('pt').textContent=d.t;$('pr').textContent=d.r;$('ps').textContent=d.s;$('ps').hidden=!d.s;
+    var im=$('pi');im.className='img'+(d.c?' contain':'');im.innerHTML='';var g=new Image();g.src=d.i;g.alt='';im.appendChild(g);
+    var ul=$('pl');ul.innerHTML='';ul.hidden=!d.l;
+    if(d.l)d.l.forEach(function(x){var li=document.createElement('li'),a=document.createElement('a');a.textContent=x[1];if(LIVE)a.href='work/'+x[0]+'.html';li.appendChild(a);ul.appendChild(li)});
+    var ac=$('pa');ac.innerHTML='';
+    if(d.h&&LIVE){var a=document.createElement('a');a.className='btn';a.href=d.h;a.textContent=d.hl||'Open the project';ac.appendChild(a)}
+    if(d.m){var b=document.createElement('button');b.type='button';b.className='btn';b.textContent='Copy email';b.onclick=function(){var done=function(){b.textContent='Copied'};try{navigator.clipboard.writeText(d.m).then(done,function(){})}catch(e){}};ac.appendChild(b);
+      if(LIVE){var m=document.createElement('a');m.className='btn alt';m.href='mailto:'+d.m;m.textContent='Open mail app';ac.appendChild(m)}}
+    dlg.showModal();return true;
+  }
+  [].forEach.call(document.querySelectorAll('[data-k]'),function(el){el.addEventListener('click',function(e){if(show(el.getAttribute('data-k')))e.preventDefault()})});
+  $('px').onclick=function(){dlg.close()};
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+})();
 (function(){
   var st=document.getElementById('stage');
   var fine=matchMedia('(hover:hover) and (pointer:fine)').matches, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
