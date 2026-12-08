@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jamielyn Ludovice — Designer & creative specialist</title>
+<meta name="description" content="Portfolio of Jamielyn Ludovice, Manila-based designer working across brand visuals, e-commerce, email marketing, SEO and 3D. Browse the desk or the list.">
+<link rel="icon" type="image/png" href="assets/images/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E8E1D2; --paper-2:#F3EEE3; --ink:#15110F; --ink-soft:#4a423c; --crimson:#8B0D1A; --crimson-lift:#A81324; --white:#FBF9F4;
+  --hand:'Caveat','Segoe Script',cursive; --sans:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);min-height:100vh;overflow-x:hidden;
+  background-image:
+   linear-gradient(rgba(21,17,15,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(21,17,15,.045) 1px,transparent 1px);
+  background-size:48px 48px}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3  0 0 0 0 .25  0 0 0 0 .2  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--crimson);outline-offset:4px;border-radius:4px}
+
+/* top bar */
+.bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(16px,3vw,40px)}
+.bar .home{font:800 15px/1 var(--sans);letter-spacing:-.01em}
+.bar nav{display:flex;gap:clamp(12px,2vw,28px);font:500 15px/1 var(--sans)}
+.bar nav a{padding:6px 2px;border-bottom:2px solid transparent}
+.bar nav a:hover{border-color:var(--crimson)}
+
+/* the desk */
+.desk-wrap{min-height:100vh;display:grid;place-items:center;padding-top:44px}
+.stage{position:relative;width:min(100vw,calc((100vh - 44px)*1.6));aspect-ratio:16/10;container-type:inline-size;perspective:1600px}
+.layer{position:absolute;inset:0;transform:translate3d(calc(var(--mx,0)*var(--d,0)*1px),calc(var(--my,0)*var(--d,0)*.7px),0);transition:transform .35s ease-out}
+.obj{position:absolute;display:block;left:var(--x);top:var(--y);width:calc(var(--w)*1cqw);transform:rotate(var(--r,0deg));
+  filter:drop-shadow(0 1px 1px rgba(21,17,15,.25)) drop-shadow(0 10px 14px rgba(21,17,15,.22));
+  transition:transform .35s cubic-bezier(.2,.9,.3,1),filter .35s}
+a.obj:hover,a.obj:focus-visible{transform:rotate(calc(var(--r,0deg)*.3)) translateY(-1.1cqw) scale(1.04);z-index:10;
+  filter:drop-shadow(0 2px 2px rgba(21,17,15,.2)) drop-shadow(0 26px 24px rgba(21,17,15,.3))}
+.tip{position:absolute;left:50%;bottom:-2.4cqw;transform:translateX(-50%) rotate(-2deg);white-space:nowrap;font:700 2.1cqw/1 var(--hand);
+  color:var(--crimson);opacity:0;transition:opacity .25s}
+a.obj:hover .tip,a.obj:focus-visible .tip{opacity:1}
+
+/* single page-load moment: things land on the desk */
+@media (prefers-reduced-motion:no-preference){
+  .obj{animation:land .9s cubic-bezier(.2,.9,.3,1) both;animation-delay:calc(var(--i,0)*70ms + 150ms)}
+  @keyframes land{from{opacity:0;translate:0 -4cqw;scale:1.12;filter:blur(3px)}to{opacity:1;translate:0 0;scale:1}}
+}
+
+/* title */
+.title{--x:5%;--y:10%;--w:36;filter:none}
+.title h1{margin:0;font:800 clamp(2.4rem,6.2cqw,6rem)/.92 var(--sans);letter-spacing:-.035em}
+.title h1 span{display:block;color:var(--crimson)}
+.title p{margin:1.6cqw 0 0;font:500 1.5cqw/1.4 var(--sans);max-width:25cqw;color:var(--ink-soft)}
+.title .scrawl{display:block;margin-top:2.2cqw;font:700 2.4cqw/1 var(--hand);color:var(--crimson);transform:rotate(-2deg)}
+
+/* polaroids */
+.pol{background:var(--white);padding:1.1cqw 1.1cqw 0;border-radius:2px}
+.pol figure{margin:0}
+.pol img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:left top;display:block;background:#cfc8ba}
+.pol figcaption{font:700 2.3cqw/1 var(--hand);padding:1cqw 0 1.2cqw;text-align:center;color:var(--ink)}
+.pol.me img{object-fit:contain;object-position:center bottom;background:var(--crimson)}
+.pol .tape{position:absolute;top:-1.1cqw;left:50%;width:34%;height:2.2cqw;transform:translateX(-50%) rotate(2deg);background:rgba(232,225,210,.75);box-shadow:0 1px 2px rgba(0,0,0,.15)}
+
+/* laptop (seen from above) */
+.laptop{background:linear-gradient(#26211e,#171311);border-radius:1.2cqw 1.2cqw .6cqw .6cqw;padding:1.1cqw 1.1cqw 0;aspect-ratio:1.5}
+.laptop .scr{height:80%;background:#0c0a09;border-radius:.4cqw;overflow:hidden;position:relative}
+.laptop .scr img{width:100%;height:100%;object-fit:cover;display:block}
+.laptop .base{position:absolute;left:-2%;right:-2%;bottom:-3.2cqw;height:3.4cqw;background:linear-gradient(#cfc8ba,#b3ab9b);border-radius:0 0 1.4cqw 1.4cqw}
+.laptop .base::after{content:"";position:absolute;left:42%;right:42%;top:0;height:.7cqw;background:#9d9585;border-radius:0 0 .6cqw .6cqw}
+
+/* notebook */
+.notebook{background:var(--white);border-radius:.4cqw .8cqw .8cqw .4cqw;padding:2.2cqw 2.2cqw 2.4cqw 3.4cqw;aspect-ratio:.78;
+  background-image:repeating-linear-gradient(transparent 0 2.45cqw,rgba(139,13,26,.14) 2.45cqw 2.55cqw);border-left:.9cqw solid var(--ink)}
+.notebook h2{margin:0 0 .8cqw;font:800 1.9cqw/1.05 var(--sans);letter-spacing:-.02em}
+.notebook p{margin:0;font:700 1.75cqw/1.4 var(--hand);color:var(--ink)}
+.notebook .more{display:block;margin-top:.9cqw;color:var(--crimson)}
+
+/* sticky notes */
+.note{background:#F2C8CC;padding:1.2cqw;aspect-ratio:1;font:700 2cqw/1.1 var(--hand);display:grid;place-items:center;text-align:center;color:var(--ink);
+  background-image:linear-gradient(160deg,rgba(255,255,255,.35),transparent 50%)}
+.note.alt{background:var(--white)}
+.note.dark{background:var(--ink);color:var(--white)}
+
+/* business card */
+.bizcard{background:var(--white);aspect-ratio:1.75;padding:1.2cqw 1.5cqw;display:flex;flex-direction:column;justify-content:space-between;border-top:.5cqw solid var(--crimson)}
+.bizcard b{font:800 1.9cqw/1 var(--sans);letter-spacing:-.02em}
+.bizcard span{font:500 1.15cqw/1.35 var(--sans);color:var(--ink-soft)}
+
+/* phone */
+.phone{background:#0d0b0a;border-radius:1.6cqw;padding:.7cqw;aspect-ratio:.56;outline:.15cqw solid #38312c;outline-offset:-.15cqw}
+.phone .s{height:100%;border-radius:1.15cqw;background:var(--paper-2);padding:1.4cqw .9cqw;display:flex;flex-direction:column;justify-content:flex-end;gap:.6cqw}
+.phone .s b{font:800 1.7cqw/1 var(--sans);letter-spacing:-.02em}
+.phone .s span{font:500 .95cqw/1.25 var(--sans);color:var(--ink-soft)}
+.phone .s i{display:block;margin-top:.5cqw;background:var(--crimson);color:#fff;font:700 1.05cqw/1 var(--sans);padding:.7cqw .6cqw;border-radius:99px;text-align:center;font-style:normal}
+
+/* decor */
+.mug{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 50%,#2a1410 0 46%,var(--white) 47% 62%,#e9e4d9 63% 100%);filter:drop-shadow(0 12px 14px rgba(21,17,15,.25))}
+.pen{aspect-ratio:9;background:linear-gradient(90deg,var(--crimson) 0 72%,#15110F 72% 94%,#d9d2c3 94%);border-radius:99px}
+
+@media (max-width:860px){
+  .desk-wrap{display:block;padding-top:60px}
+  .stage{width:100%;aspect-ratio:auto;container-type:normal;perspective:none;padding:8px 18px 48px;display:grid;grid-template-columns:1fr 1fr;gap:26px 16px;overflow:hidden}
+  .layer{position:static;transform:none!important;display:contents}
+  .obj{position:relative;left:auto;top:auto;width:auto;min-width:0;animation:none!important}
+  .title{grid-column:1/-1;padding:8px 0 4px}
+  .title h1{font-size:clamp(2.6rem,13vw,4rem)}
+  .title p{font-size:1.05rem;max-width:36ch;margin-top:14px}.title .scrawl{font-size:1.7rem;margin-top:12px}
+  .pol{padding:9px 9px 0}.pol figcaption{font-size:1.25rem;padding:8px 0 10px}
+  .tip{display:none}
+  .laptop,.notebook{grid-column:1/-1}
+  .laptop{padding:9px 9px 0;border-radius:10px 10px 5px 5px;margin-bottom:22px}
+  .laptop .base{bottom:-16px;height:16px;border-radius:0 0 12px 12px}.laptop .base::after{height:5px}
+  .notebook{aspect-ratio:auto;padding:16px 16px 18px 24px;border-left-width:8px;background-image:repeating-linear-gradient(transparent 0 27px,rgba(139,13,26,.14) 27px 28px)}
+  .notebook h2{font-size:1.2rem;margin-bottom:6px}.notebook p{font-size:1.35rem;line-height:28px}
+  .note{font-size:1.35rem;padding:10px;aspect-ratio:1.15}
+  .bizcard{padding:14px;border-top-width:4px}.bizcard b{font-size:1.1rem}.bizcard span{font-size:.75rem}
+  .phone{border-radius:18px;padding:6px;max-width:150px;justify-self:end;grid-column:2;aspect-ratio:auto;min-height:190px}
+  .phone .s{border-radius:13px;padding:14px 11px}.phone .s b{font-size:1.1rem}.phone .s span{font-size:.72rem}.phone .s i{font-size:.75rem;padding:8px 6px;margin-top:6px}
+  .pol .tape{top:-9px;height:16px}
+  .mug,.pen,.decor{display:none}
+}
+@media (prefers-reduced-motion:reduce){.layer,.obj{transition:none}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="home" href="desk.html">Jamielyn Ludovice</a>
+  <nav aria-label="Main"><a href="work/index.html">Work</a><a href="tools/index.html">Tools</a><a href="about.html">About</a><a href="card.html">Card</a><a href="#contact">Contact</a></nav>
+</header>
+
+<main class="desk-wrap">
+<div class="stage" id="stage">
+  <div class="layer" data-d="6">
+    <div class="obj title" style="--i:0">
+      <h1>Jamielyn <span>Ludovice</span></h1>
+      <p>I design product visuals, e-commerce storefronts, email flows and 3D spaces for brands that sell.</p>
+      <span class="scrawl">pick something up</span>
+    </div>
+  </div>
+
+  <div class="layer" data-d="10">
+    <a class="obj pol" style="--x:43%;--y:6%;--w:14.5;--r:-5deg;--i:2" href="work/margegold-jewelry.html">
+      <i class="tape"></i><figure><img src="assets/images/mg-croissant-1.jpg" alt="Gold croissant earrings from the Margegold Jewelry listings" loading="eager"><figcaption>Margegold</figcaption></figure><span class="tip">Shopify store and listings</span></a>
+
+    <a class="obj notebook" style="--x:61%;--y:7%;--w:17.5;--r:3deg;--i:3" href="about.html">
+      <h2>About me</h2><p>Manila-based designer. Design plus small automations, so content stays consistent.</p><p class="more">Read more</p><span class="tip">about me</span></a>
+
+    <a class="obj pol me" style="--x:81%;--y:8%;--w:15.5;--r:4deg;--i:1" href="about.html">
+      <i class="tape"></i><figure><img src="assets/images/portrait-cutout.png" alt="Portrait of Jamielyn Ludovice"><figcaption>me, hi</figcaption></figure><span class="tip">who I am</span></a>
+  </div>
+
+  <div class="layer" data-d="16">
+    <a class="obj laptop" style="--x:35%;--y:38%;--w:29;--r:-1.5deg;--i:4" href="work/email-lifecycle-automations.html" aria-label="Email design and Omnisend flows">
+      <div class="scr"><img src="assets/images/email-cover.jpg" alt="Email designs for US research peptide brands"></div><i class="base"></i><span class="tip" style="bottom:-6.4cqw">email flows and SEO</span></a>
+
+    <a class="obj pol" style="--x:63%;--y:50%;--w:15.5;--r:-3deg;--i:5" href="work/philmed-expo-2026.html">
+      <i class="tape"></i><figure><img src="assets/images/philmed-cover.jpg" alt="3D render of the PhilMed Expo 2026 booth"><figcaption>PhilMed Expo</figcaption></figure><span class="tip">3D trade show booth</span></a>
+
+    <a class="obj pol" style="--x:81.5%;--y:42%;--w:15.5;--r:3.5deg;--i:6" href="work/kpick-website.html">
+      <i class="tape"></i><figure><img src="assets/images/kpick-web-desk-1.jpg" alt="K-PICK B2B website homepage"><figcaption>K-PICK site</figcaption></figure><span class="tip">B2B website and quote builder</span></a>
+
+    <a class="obj bizcard" style="--x:6%;--y:72%;--w:17;--r:-4deg;--i:7" href="card.html">
+      <b>Jamielyn Ludovice</b><span>Designer &amp; creative specialist<br>Manila, Philippines</span><span class="tip">my digital card</span></a>
+
+    <a class="obj phone" id="contact" style="--x:88%;--y:77%;--w:7.4;--r:-6deg;--i:8" href="mailto:ludovice.jamielyn00@gmail.com" aria-label="Email Jamielyn">
+      <div class="s"><b>Say hi</b><span>I reply within the day</span><i>Email me</i></div><span class="tip" style="bottom:-3.4cqw">email me</span></a>
+  </div>
+
+  <div class="layer" data-d="22">
+    <div class="obj note" style="--x:5%;--y:50%;--w:9.5;--r:-3deg;--i:9">brand &amp; content design</div>
+    <div class="obj note alt" style="--x:14.5%;--y:51%;--w:9.5;--r:2.5deg;--i:10">e-commerce &amp; web</div>
+    <div class="obj note dark" style="--x:25.5%;--y:57%;--w:9.5;--r:-1deg;--i:11;z-index:2">email, SEO &amp; 3D</div>
+    <div class="obj mug decor" style="--x:45%;--y:80%;--w:8;--i:12" aria-hidden="true"></div>
+    <div class="obj pen decor" style="--x:27%;--y:90%;--w:15;--r:-12deg;--i:13" aria-hidden="true"></div>
+  </div>
+</div>
+</main>
+
+<script>
+(function(){
+  var st=document.getElementById('stage');
+  var fine=matchMedia('(hover:hover) and (pointer:fine)').matches, still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  if(!fine||still)return;
+  var layers=[].slice.call(st.querySelectorAll('.layer')),raf=0,x=0,y=0;
+  layers.forEach(function(l){l.style.setProperty('--d',l.getAttribute('data-d'))});
+  addEventListener('pointermove',function(e){
+    x=(e.clientX/innerWidth-.5)*2;y=(e.clientY/innerHeight-.5)*2;
+    if(!raf)raf=requestAnimationFrame(function(){raf=0;layers.forEach(function(l){l.style.setProperty('--mx',x.toFixed(3));l.style.setProperty('--my',y.toFixed(3))})});
+  });
+})();
+</script>
+</body>
+</html>

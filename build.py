@@ -6721,6 +6721,9 @@ def main():
             if os.path.isdir(s_sub):
                 d_sub = os.path.join(OUT, "assets", sub)
                 shutil.copytree(s_sub, d_sub, dirs_exist_ok=True)
+    pg = os.path.join(root_dir, "pages", "desk.html")
+    if os.path.isfile(pg):
+        shutil.copy2(pg, os.path.join(OUT, "desk.html"))
     with open(os.path.join(src, "README.txt"), "w", encoding="utf-8") as f:
         f.write("PUT YOUR IMAGES HERE - screenshots, renders, portraits.\n"
                 "Then name the file in content.py.\n\n"
